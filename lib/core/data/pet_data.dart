@@ -1,0 +1,183 @@
+import 'pet_profile.dart';
+import 'pet.dart';
+
+/// Data contoh sementara. Nanti diganti response API Laravel.
+/// Foto ada di assets/images/pets/ (big_* untuk kartu besar, small_* untuk list).
+class PetData {
+  PetData._();
+
+  static const String _big = 'assets/images/pets/big_';
+  static const String _small = 'assets/images/pets/small_';
+
+  /// Kartu besar "Recomended For You" (urutan = kiri-kanan, atas-bawah).
+  static const List<Pet> recommended = [
+    Pet(
+      id: 'orien',
+      name: 'Orien',
+      breed: 'Munchkin',
+      age: '8 Month',
+      location: 'Surabaya, Jawa Timur',
+      photo: '${_small}32.webp',
+      featuredPhoto: '${_big}12.webp',
+      type: PetType.cat,
+      profile: const PetProfile(size: PetSize.small, ageMonths: 8, energy: 1, companyNeed: 1, grooming: 1, specialCare: 0, monthlyCost: 0, experienceNeeded: 0, shedding: 1, noise: 0, temperament: Temperament.calm),
+    ),
+    Pet(
+      id: 'maxim',
+      name: 'Maxim',
+      breed: 'Golden',
+      age: '3 Month',
+      location: 'Sidoarjo, Jawa Timur',
+      photo: '${_small}29.webp',
+      featuredPhoto: '${_big}13.webp',
+      type: PetType.puppy,
+      profile: const PetProfile(size: PetSize.large, ageMonths: 3, energy: 2, companyNeed: 2, grooming: 2, specialCare: 1, monthlyCost: 2, experienceNeeded: 1, shedding: 2, noise: 1, needsYard: true, temperament: Temperament.playful),
+    ),
+    Pet(
+      id: 'dominic',
+      name: 'Dominic',
+      breed: 'Cockapoo',
+      age: '4 Month',
+      location: 'Malang, Jawa Timur',
+      photo: '${_small}30.webp',
+      featuredPhoto: '${_big}14.webp',
+      type: PetType.puppy,
+      profile: const PetProfile(size: PetSize.medium, ageMonths: 4, energy: 2, companyNeed: 2, grooming: 2, specialCare: 1, monthlyCost: 1, experienceNeeded: 1, shedding: 0, noise: 1, temperament: Temperament.playful),
+    ),
+    Pet(
+      id: 'luke',
+      name: 'Luke',
+      breed: 'Tabby',
+      age: '2 Month',
+      location: 'Gresik, Jawa Timur',
+      photo: '${_small}31.webp',
+      featuredPhoto: '${_big}15.webp',
+      type: PetType.kitten,
+      profile: const PetProfile(size: PetSize.small, ageMonths: 2, energy: 2, companyNeed: 1, grooming: 0, specialCare: 1, monthlyCost: 0, experienceNeeded: 1, shedding: 1, noise: 1, temperament: Temperament.playful),
+    ),
+  ];
+
+  /// Kartu kecil "Near You" dan halaman Explore.
+  static const List<Pet> nearby = [
+    Pet(
+      id: 'lucie',
+      name: 'Lucie',
+      breed: 'Golden',
+      age: '3 Month',
+      location: 'Sidoarjo, Jawa Timur',
+      photo: '${_small}29.webp',
+      type: PetType.puppy,
+      profile: const PetProfile(size: PetSize.large, ageMonths: 3, energy: 2, companyNeed: 2, grooming: 2, specialCare: 1, monthlyCost: 2, experienceNeeded: 1, shedding: 2, noise: 1, needsYard: true, temperament: Temperament.playful),
+    ),
+    Pet(
+      id: 'mowie',
+      name: 'Mowie',
+      breed: 'Golden',
+      age: '3 Month',
+      location: 'Mojokerto, Jawa Timur',
+      photo: '${_small}33.webp',
+      type: PetType.cat,
+      profile: const PetProfile(size: PetSize.medium, ageMonths: 3, energy: 1, companyNeed: 0, grooming: 2, specialCare: 1, monthlyCost: 1, experienceNeeded: 1, shedding: 2, noise: 0, temperament: Temperament.independent),
+    ),
+    Pet(
+      id: 'bobon',
+      name: 'Bobon',
+      breed: 'Golden',
+      age: '3 Month',
+      location: 'Sidoarjo, Jawa Timur',
+      photo: '${_small}30.webp',
+      type: PetType.puppy,
+      profile: const PetProfile(size: PetSize.medium, ageMonths: 3, energy: 2, companyNeed: 2, grooming: 0, specialCare: 0, monthlyCost: 1, experienceNeeded: 1, shedding: 1, noise: 2, needsYard: true, temperament: Temperament.playful),
+    ),
+    Pet(
+      id: 'snowie',
+      name: 'Snowie',
+      breed: 'Golden',
+      age: '3 Month',
+      location: 'Sidoarjo, Jawa Timur',
+      photo: '${_small}31.webp',
+      type: PetType.kitten,
+      profile: const PetProfile(size: PetSize.small, ageMonths: 3, energy: 2, companyNeed: 1, grooming: 0, specialCare: 1, monthlyCost: 0, experienceNeeded: 0, shedding: 1, noise: 1, temperament: Temperament.playful),
+    ),
+    Pet(
+      id: 'catthie',
+      name: 'Catthie',
+      breed: 'Golden',
+      age: '3 Month',
+      location: 'Sidoarjo, Jawa Timur',
+      photo: '${_small}32.webp',
+      type: PetType.cat,
+      profile: const PetProfile(size: PetSize.medium, ageMonths: 3, energy: 0, companyNeed: 1, grooming: 2, specialCare: 1, monthlyCost: 1, experienceNeeded: 1, shedding: 2, noise: 0, goodWithKids: false, temperament: Temperament.calm),
+    ),
+    Pet(
+      id: 'monie',
+      name: 'Monie',
+      breed: 'Golden',
+      age: '3 Month',
+      location: 'Sidoarjo, Jawa Timur',
+      photo: '${_small}29.webp',
+      type: PetType.puppy,
+      profile: const PetProfile(size: PetSize.medium, ageMonths: 3, energy: 2, companyNeed: 2, grooming: 1, specialCare: 0, monthlyCost: 1, experienceNeeded: 2, shedding: 1, noise: 1, needsYard: true, temperament: Temperament.playful),
+    ),
+    Pet(
+      id: 'mochi',
+      name: 'Mochi',
+      breed: 'Maine Coon',
+      age: '1 Year',
+      location: 'Surabaya, Jawa Timur',
+      photo: '${_small}33.webp',
+      type: PetType.cat,
+      profile: const PetProfile(size: PetSize.large, ageMonths: 12, energy: 1, companyNeed: 0, grooming: 2, specialCare: 1, monthlyCost: 2, experienceNeeded: 1, shedding: 2, noise: 0, temperament: Temperament.calm),
+    ),
+    Pet(
+      id: 'cooper',
+      name: 'Cooper',
+      breed: 'Beagle',
+      age: '4 Month',
+      location: 'Gresik, Jawa Timur',
+      photo: '${_small}30.webp',
+      type: PetType.puppy,
+      profile: const PetProfile(size: PetSize.medium, ageMonths: 4, energy: 2, companyNeed: 2, grooming: 0, specialCare: 0, monthlyCost: 1, experienceNeeded: 1, shedding: 1, noise: 2, needsYard: true, temperament: Temperament.playful),
+    ),
+    Pet(
+      id: 'luna',
+      name: 'Luna',
+      breed: 'Domestic',
+      age: '2 Month',
+      location: 'Malang, Jawa Timur',
+      photo: '${_small}31.webp',
+      type: PetType.kitten,
+      profile: const PetProfile(size: PetSize.small, ageMonths: 2, energy: 2, companyNeed: 1, grooming: 0, specialCare: 1, monthlyCost: 0, experienceNeeded: 0, shedding: 1, noise: 1, temperament: Temperament.playful),
+    ),
+    Pet(
+      id: 'ollie',
+      name: 'Ollie',
+      breed: 'Aussie',
+      age: '5 Month',
+      location: 'Sidoarjo, Jawa Timur',
+      photo: '${_small}29.webp',
+      type: PetType.puppy,
+      profile: const PetProfile(size: PetSize.medium, ageMonths: 5, energy: 2, companyNeed: 2, grooming: 1, specialCare: 0, monthlyCost: 1, experienceNeeded: 2, shedding: 1, noise: 1, needsYard: true, temperament: Temperament.playful),
+    ),
+    Pet(
+      id: 'cleo',
+      name: 'Cleo',
+      breed: 'Persian',
+      age: '2 Year',
+      location: 'Surabaya, Jawa Timur',
+      photo: '${_small}32.webp',
+      type: PetType.cat,
+      profile: const PetProfile(size: PetSize.medium, ageMonths: 24, energy: 0, companyNeed: 1, grooming: 2, specialCare: 1, monthlyCost: 1, experienceNeeded: 1, shedding: 2, noise: 0, temperament: Temperament.independent),
+    ),
+    Pet(
+      id: 'bruno',
+      name: 'Bruno',
+      breed: 'Beagle',
+      age: '1 Year',
+      location: 'Mojokerto, Jawa Timur',
+      photo: '${_small}30.webp',
+      type: PetType.dog,
+      profile: const PetProfile(size: PetSize.medium, ageMonths: 12, energy: 2, companyNeed: 1, grooming: 0, specialCare: 0, monthlyCost: 1, experienceNeeded: 1, shedding: 1, noise: 2, goodWithPets: false, needsYard: true, temperament: Temperament.independent),
+    ),
+  ];
+}

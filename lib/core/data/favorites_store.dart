@@ -1,0 +1,17 @@
+import 'package:flutter/foundation.dart';
+
+/// Penyimpan sementara hewan favorit (di memori).
+/// Nanti diganti state management + API favorites.
+class FavoritesStore extends ChangeNotifier {
+  // Di desain, Orien tampil sudah di-like.
+  final Set<String> _ids = {'orien'};
+
+  bool isLiked(String id) => _ids.contains(id);
+
+  void toggle(String id) {
+    if (!_ids.remove(id)) _ids.add(id);
+    notifyListeners();
+  }
+}
+
+final FavoritesStore favoritesStore = FavoritesStore();
