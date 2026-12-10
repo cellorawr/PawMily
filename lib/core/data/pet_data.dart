@@ -8,11 +8,13 @@ class PetData {
 
   static const String _big = 'assets/images/pets/big_';
   static const String _small = 'assets/images/pets/small_';
+  static const String _card = 'assets/images/pets/card_';
 
   /// Kartu besar "Recomended For You" (urutan = kiri-kanan, atas-bawah).
   static const List<Pet> recommended = [
     Pet(
       id: 'orien',
+      gender: PetGender.female,
       name: 'Orien',
       breed: 'Munchkin',
       age: '8 Month',
@@ -24,6 +26,7 @@ class PetData {
     ),
     Pet(
       id: 'maxim',
+      gender: PetGender.male,
       name: 'Maxim',
       breed: 'Golden',
       age: '3 Month',
@@ -35,6 +38,7 @@ class PetData {
     ),
     Pet(
       id: 'dominic',
+      gender: PetGender.male,
       name: 'Dominic',
       breed: 'Cockapoo',
       age: '4 Month',
@@ -46,6 +50,7 @@ class PetData {
     ),
     Pet(
       id: 'luke',
+      gender: PetGender.male,
       name: 'Luke',
       breed: 'Tabby',
       age: '2 Month',
@@ -61,16 +66,20 @@ class PetData {
   static const List<Pet> nearby = [
     Pet(
       id: 'lucie',
+      gender: PetGender.male,
+      summary: 'Lucie is a sweet, curious 4-month-old puppy rescued in Sidoarjo with a playful and gentle heart. He loves outdoor play, human companionship, and learning new things. Since he is still growing, he needs a patient, caring home ready to guide him with basic house routines and daily walks.',
+      careCost: 450000,
       name: 'Lucie',
-      breed: 'Golden',
-      age: '3 Month',
+      breed: 'Aussie',
+      age: '4 Month',
       location: 'Sidoarjo, Jawa Timur',
       photo: '${_small}29.webp',
       type: PetType.puppy,
-      profile: const PetProfile(size: PetSize.large, ageMonths: 3, energy: 2, companyNeed: 2, grooming: 2, specialCare: 1, monthlyCost: 2, experienceNeeded: 1, shedding: 2, noise: 1, needsYard: true, temperament: Temperament.playful),
+      profile: const PetProfile(size: PetSize.medium, ageMonths: 4, energy: 2, companyNeed: 2, grooming: 2, specialCare: 1, monthlyCost: 2, experienceNeeded: 1, shedding: 2, noise: 1, needsYard: true, temperament: Temperament.playful),
     ),
     Pet(
       id: 'mowie',
+      gender: PetGender.female,
       name: 'Mowie',
       breed: 'Golden',
       age: '3 Month',
@@ -81,6 +90,7 @@ class PetData {
     ),
     Pet(
       id: 'bobon',
+      gender: PetGender.male,
       name: 'Bobon',
       breed: 'Golden',
       age: '3 Month',
@@ -91,6 +101,7 @@ class PetData {
     ),
     Pet(
       id: 'snowie',
+      gender: PetGender.female,
       name: 'Snowie',
       breed: 'Golden',
       age: '3 Month',
@@ -101,6 +112,7 @@ class PetData {
     ),
     Pet(
       id: 'catthie',
+      gender: PetGender.female,
       name: 'Catthie',
       breed: 'Golden',
       age: '3 Month',
@@ -111,6 +123,7 @@ class PetData {
     ),
     Pet(
       id: 'monie',
+      gender: PetGender.female,
       name: 'Monie',
       breed: 'Golden',
       age: '3 Month',
@@ -121,6 +134,7 @@ class PetData {
     ),
     Pet(
       id: 'mochi',
+      gender: PetGender.female,
       name: 'Mochi',
       breed: 'Maine Coon',
       age: '1 Year',
@@ -131,6 +145,7 @@ class PetData {
     ),
     Pet(
       id: 'cooper',
+      gender: PetGender.male,
       name: 'Cooper',
       breed: 'Beagle',
       age: '4 Month',
@@ -141,6 +156,7 @@ class PetData {
     ),
     Pet(
       id: 'luna',
+      gender: PetGender.female,
       name: 'Luna',
       breed: 'Domestic',
       age: '2 Month',
@@ -151,6 +167,7 @@ class PetData {
     ),
     Pet(
       id: 'ollie',
+      gender: PetGender.male,
       name: 'Ollie',
       breed: 'Aussie',
       age: '5 Month',
@@ -161,6 +178,7 @@ class PetData {
     ),
     Pet(
       id: 'cleo',
+      gender: PetGender.female,
       name: 'Cleo',
       breed: 'Persian',
       age: '2 Year',
@@ -171,6 +189,7 @@ class PetData {
     ),
     Pet(
       id: 'bruno',
+      gender: PetGender.male,
       name: 'Bruno',
       breed: 'Beagle',
       age: '1 Year',
@@ -179,5 +198,93 @@ class PetData {
       type: PetType.dog,
       profile: const PetProfile(size: PetSize.medium, ageMonths: 12, energy: 2, companyNeed: 1, grooming: 0, specialCare: 0, monthlyCost: 1, experienceNeeded: 1, shedding: 1, noise: 2, goodWithPets: false, needsYard: true, temperament: Temperament.independent),
     ),
+    Pet(
+      id: 'collie',
+      gender: PetGender.female,
+      name: 'Collie',
+      breed: 'Maltipoo',
+      age: '3 Month',
+      location: 'Sidoarjo, Jawa Timur',
+      photo: '${_card}51.webp',
+      cardPhoto: '${_card}51.webp',
+      type: PetType.puppy,
+      profile: const PetProfile(size: PetSize.small, ageMonths: 3, energy: 1, companyNeed: 2, grooming: 1, specialCare: 0, monthlyCost: 1, experienceNeeded: 0, shedding: 0, noise: 1, temperament: Temperament.playful),
+    ),
+    Pet(
+      id: 'kyla',
+      gender: PetGender.female,
+      name: 'Kyla',
+      breed: 'Labrador',
+      age: '15 Month',
+      location: 'Surabaya, Jawa Timur',
+      photo: '${_card}53.webp',
+      cardPhoto: '${_card}53.webp',
+      type: PetType.dog,
+      profile: const PetProfile(size: PetSize.large, ageMonths: 15, energy: 2, companyNeed: 1, grooming: 1, specialCare: 0, monthlyCost: 2, experienceNeeded: 1, shedding: 2, noise: 1, temperament: Temperament.calm),
+    ),
+    Pet(
+      id: 'jasper',
+      gender: PetGender.male,
+      name: 'Jasper',
+      breed: 'Labrador',
+      age: '1 Month',
+      location: 'Malang, Jawa Timur',
+      photo: '${_card}52.webp',
+      cardPhoto: '${_card}52.webp',
+      type: PetType.puppy,
+      profile: const PetProfile(size: PetSize.large, ageMonths: 1, energy: 2, companyNeed: 2, grooming: 1, specialCare: 1, monthlyCost: 2, experienceNeeded: 1, shedding: 2, noise: 1, needsYard: true, temperament: Temperament.playful),
+    ),
+    Pet(
+      id: 'choco',
+      gender: PetGender.male,
+      name: 'Choco',
+      breed: 'Domestic Shorthair',
+      age: '18 Month',
+      location: 'Gresik, Jawa Timur',
+      photo: '${_card}48.webp',
+      cardPhoto: '${_card}48.webp',
+      type: PetType.cat,
+      profile: const PetProfile(size: PetSize.medium, ageMonths: 18, energy: 0, companyNeed: 0, grooming: 0, specialCare: 0, monthlyCost: 0, experienceNeeded: 0, shedding: 1, noise: 0, temperament: Temperament.calm),
+    ),
+    Pet(
+      id: 'ginger',
+      gender: PetGender.female,
+      name: 'Ginger',
+      breed: 'Orange Tabby',
+      age: '2 Year',
+      location: 'Sidoarjo, Jawa Timur',
+      photo: '${_card}49.webp',
+      cardPhoto: '${_card}49.webp',
+      type: PetType.cat,
+      profile: const PetProfile(size: PetSize.medium, ageMonths: 24, energy: 1, companyNeed: 1, grooming: 1, specialCare: 0, monthlyCost: 1, experienceNeeded: 0, shedding: 1, noise: 1, temperament: Temperament.playful),
+    ),
+    Pet(
+      id: 'misty',
+      gender: PetGender.male,
+      name: 'Misty',
+      breed: 'Russian Blue',
+      age: '3 Year',
+      location: 'Surabaya, Jawa Timur',
+      photo: '${_card}50.webp',
+      cardPhoto: '${_card}50.webp',
+      type: PetType.cat,
+      profile: const PetProfile(size: PetSize.small, ageMonths: 36, energy: 0, companyNeed: 1, grooming: 1, specialCare: 0, monthlyCost: 1, experienceNeeded: 0, shedding: 1, noise: 0, temperament: Temperament.independent),
+    ),
   ];
+
+  /// Semua hewan tanpa duplikat id (recommended lebih dulu).
+  static List<Pet> get all {
+    final seen = <String>{};
+    return [
+      for (final p in [...recommended, ...nearby])
+        if (seen.add(p.id)) p,
+    ];
+  }
+
+  static Pet? byId(String id) {
+    for (final p in all) {
+      if (p.id == id) return p;
+    }
+    return null;
+  }
 }
