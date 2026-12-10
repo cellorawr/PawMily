@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/paw_bottom_nav.dart';
+import '../../favorites/screens/favorites_screen.dart';
 import '../../home/screens/home_screen.dart';
 
 /// Kerangka utama dengan bottom navigation. Tab selain Home masih placeholder.
@@ -27,7 +28,7 @@ class _MainShellState extends State<MainShell> {
         children: const [
           HomeScreen(),
           _ComingSoon('Article'),
-          _ComingSoon('Like'),
+          FavoritesScreen(),
           _ComingSoon('Profile'),
         ],
       ),

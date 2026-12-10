@@ -27,6 +27,7 @@ flutter:
     - assets/images/pets/
     - assets/images/home/
     - assets/images/quiz/
+    - assets/images/stamps/
     - assets/icons/
 
   fonts:
