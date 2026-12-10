@@ -6,6 +6,9 @@ class FavoritesStore extends ChangeNotifier {
   // Di desain, Orien tampil sudah di-like.
   final Set<String> _ids = {'orien'};
 
+  /// Id favorit sesuai urutan ditambahkan (terbaru terakhir).
+  List<String> get ids => _ids.toList(growable: false);
+
   bool isLiked(String id) => _ids.contains(id);
 
   void toggle(String id) {
