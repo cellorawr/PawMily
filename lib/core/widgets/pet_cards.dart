@@ -4,6 +4,7 @@ import '../data/pet.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text.dart';
 import '../utils/design_scale.dart';
+import '../../features/pet/screens/pet_detail_screen.dart';
 import 'like_button.dart';
 
 class _PetLocation extends StatelessWidget {
@@ -47,7 +48,7 @@ class PetGridCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = BorderRadius.circular(context.dp(20));
     return GestureDetector(
-      onTap: onTap,
+      onTap: onTap ?? () => PetDetailScreen.open(context, pet),
       child: Container(
         width: context.dp(width),
         height: context.dp(photoHeight + panelHeight),
@@ -131,7 +132,7 @@ class PetListCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: onTap ?? () => PetDetailScreen.open(context, pet),
       child: Container(
         height: context.dp(height),
         decoration: BoxDecoration(
