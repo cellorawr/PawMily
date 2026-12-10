@@ -9,7 +9,9 @@ import '../../../core/widgets/header_gradient.dart';
 import '../../../core/widgets/paw_back_button.dart';
 import '../../../core/widgets/pet_mini_card.dart';
 import '../widgets/adoption_form_widgets.dart';
-import 'adoption_submitted_screen.dart';
+import '../data/adoption_application.dart';
+import '../widgets/review_section.dart';
+import 'adoption_tracking_screen.dart';
 
 /// Adoption application, 4 langkah:
 /// 1 Personal information, 2 Living situation, 3 Experience & care plan,
@@ -191,15 +193,46 @@ class _AdoptionApplicationScreenState extends State<AdoptionApplicationScreen> {
       return;
     }
     // TODO(API): kirim seluruh data aplikasi ke backend, lalu tampilkan hasilnya.
+    final application = AdoptionApplication.create(
+      applicantName: _t('name'),
+      contactMethod: _contactValues[_sel['contact']!],
+      groups: _reviewGroups(),
+    );
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
-        builder: (_) => AdoptionSubmittedScreen(
-          pet: widget.pet,
-          applicantName: _t('name'),
-          contactMethod: _contactValues[_sel['contact']!],
-        ),
+        settings: const RouteSettings(name: '/adoption-tracking'),
+        builder: (_) => AdoptionTrackingScreen(pet: widget.pet, application: application),
       ),
     );
+  }
+
+  /// Ringkasan jawaban (dipakai di langkah 4 dan halaman Application details).
+  List<ReviewGroup> _reviewGroups() {
+    final contact = _sel['contact'] == null ? '-' : _contactValues[_sel['contact']!];
+    return [
+      ReviewGroup('Personal information', [
+        ['Full name', _t('name')],
+        ['Age', _t('age')],
+        ['Phone / WhatsApp', _t('phone')],
+        ['Email', _t('email')],
+        ['Address', '${_t('address')}, ${_t('city')}'],
+        ['Preferred contact', contact],
+      ]),
+      ReviewGroup('Living situation', [
+        ['Home', _pick('home') ?? '-'],
+        ['Ownership', _pick('tenure') ?? '-'],
+        if (_needsPermission) ['Pets allowed', _pick('allowed') ?? '-'],
+        ['Household', _pick('household') ?? '-'],
+        ['Other pets', _pick('otherPets') ?? '-'],
+      ]),
+      ReviewGroup('Experience & care plan', [
+        ['Experience', _pick('experience') ?? '-'],
+        ['Time alone', _pick('alone') ?? '-'],
+        ['When traveling', _pick('travel') ?? '-'],
+        ['Care costs', _pick('cost') ?? '-'],
+        ['Reason', _t('why')],
+      ]),
+    ];
   }
 
   // --- build -----------------------------------------------------------------
@@ -473,7 +506,7 @@ class _AdoptionApplicationScreenState extends State<AdoptionApplicationScreen> {
 
   List<Widget> _stepReview(BuildContext context) {
     double d(double v) => context.dp(v);
-    final contact = _sel['contact'] == null ? '-' : _contactValues[_sel['contact']!];
+    final groups = _reviewGroups();
     return [
       Padding(
         padding: EdgeInsets.only(left: d(20)),
@@ -487,41 +520,13 @@ class _AdoptionApplicationScreenState extends State<AdoptionApplicationScreen> {
           ),
           child: Column(
             children: [
-              _ReviewSection(
-                title: 'Personal information',
-                onEdit: () => _goTo(0),
-                rows: [
-                  ['Full name', _t('name')],
-                  ['Age', _t('age')],
-                  ['Phone / WhatsApp', _t('phone')],
-                  ['Email', _t('email')],
-                  ['Address', '${_t('address')}, ${_t('city')}'],
-                  ['Preferred contact', contact],
-                ],
-              ),
-              _ReviewSection(
-                title: 'Living situation',
-                onEdit: () => _goTo(1),
-                rows: [
-                  ['Home', _pick('home') ?? '-'],
-                  ['Ownership', _pick('tenure') ?? '-'],
-                  if (_needsPermission) ['Pets allowed', _pick('allowed') ?? '-'],
-                  ['Household', _pick('household') ?? '-'],
-                  ['Other pets', _pick('otherPets') ?? '-'],
-                ],
-              ),
-              _ReviewSection(
-                title: 'Experience & care plan',
-                onEdit: () => _goTo(2),
-                last: true,
-                rows: [
-                  ['Experience', _pick('experience') ?? '-'],
-                  ['Time alone', _pick('alone') ?? '-'],
-                  ['When traveling', _pick('travel') ?? '-'],
-                  ['Care costs', _pick('cost') ?? '-'],
-                  ['Reason', _t('why')],
-                ],
-              ),
+              for (var i = 0; i < groups.length; i++)
+                ReviewSection(
+                  title: groups[i].title,
+                  rows: groups[i].rows,
+                  onEdit: () => _goTo(i),
+                  last: i == groups.length - 1,
+                ),
             ],
           ),
         ),
@@ -548,74 +553,5 @@ class _AdoptionApplicationScreenState extends State<AdoptionApplicationScreen> {
       ),
       if (_agreeError && _agree.any((a) => !a)) const FormError('Please tick all boxes to continue', x: 24),
     ];
-  }
-}
-
-class _ReviewSection extends StatelessWidget {
-  const _ReviewSection({required this.title, required this.rows, required this.onEdit, this.last = false});
-
-  final String title;
-  final List<List<String>> rows;
-  final VoidCallback onEdit;
-  final bool last;
-
-  @override
-  Widget build(BuildContext context) {
-    double d(double v) => context.dp(v);
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: d(12)),
-      decoration: BoxDecoration(
-        border: last ? null : const Border(bottom: BorderSide(color: Color(0xFFECECEC), width: 1)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  title,
-                  style: AppText.inter(context, 13, weight: FontWeight.w700, color: const Color(0xFF52524A)),
-                ),
-              ),
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: onEdit,
-                child: Text(
-                  'Edit',
-                  style: AppText.inter(
-                    context,
-                    11,
-                    weight: FontWeight.w600,
-                    color: const Color(0xFF6D4C41),
-                    decoration: TextDecoration.underline,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: d(8)),
-          for (final r in rows)
-            Padding(
-              padding: EdgeInsets.only(bottom: d(6)),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    width: d(110),
-                    child: Text(r[0], style: AppText.inter(context, 11, color: AppColors.muted, height: 1.35)),
-                  ),
-                  Expanded(
-                    child: Text(
-                      r[1].isEmpty ? '-' : r[1],
-                      style: AppText.inter(context, 11, weight: FontWeight.w600, height: 1.35),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ),
-    );
   }
 }
