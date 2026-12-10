@@ -14,7 +14,10 @@ import 'match_result_screen.dart';
 /// Kuis Find My Match: 7 langkah, tiap langkah berisi beberapa pertanyaan
 /// pilihan tunggal. Setelah langkah terakhir langsung ke hasil.
 class MatchQuizScreen extends StatefulWidget {
-  const MatchQuizScreen({super.key});
+  const MatchQuizScreen({super.key, this.initialAnswers});
+
+  /// Jawaban sebelumnya (dari tombol "Ubah Jawaban" di hasil).
+  final Map<String, String>? initialAnswers;
 
   @override
   State<MatchQuizScreen> createState() => _MatchQuizScreenState();
@@ -22,7 +25,7 @@ class MatchQuizScreen extends StatefulWidget {
 
 class _MatchQuizScreenState extends State<MatchQuizScreen> {
   final ScrollController _scroll = ScrollController();
-  final Map<String, String> _answers = {};
+  late final Map<String, String> _answers = {...?widget.initialAnswers};
   int _step = 0;
 
   int get _total => QuizData.steps.length;
