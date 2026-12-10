@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/paw_bottom_nav.dart';
+import '../../article/screens/article_screen.dart';
 import '../../favorites/screens/favorites_screen.dart';
 import '../../home/screens/home_screen.dart';
 
@@ -27,7 +28,7 @@ class _MainShellState extends State<MainShell> {
         index: _index,
         children: const [
           HomeScreen(),
-          _ComingSoon('Article'),
+          ArticleScreen(),
           FavoritesScreen(),
           _ComingSoon('Profile'),
         ],
