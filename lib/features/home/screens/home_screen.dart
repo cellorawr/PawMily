@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../../core/data/pet.dart';
 import '../../../core/data/pet_data.dart';
+import '../../../core/data/user_store.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/utils/design_scale.dart';
@@ -14,9 +15,10 @@ import '../../../core/widgets/paw_search_bar.dart';
 import '../../../core/widgets/pet_cards.dart';
 import '../../explore/screens/explore_screen.dart';
 import '../../match/screens/match_intro_screen.dart';
+import '../../shell/screens/main_shell.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, this.userName = 'Cello'});
+  const HomeScreen({super.key, this.userName = 'Pawparent'});
 
   /// TODO: ambil dari data user setelah login.
   final String userName;
@@ -149,22 +151,43 @@ class _HomeScreenState extends State<HomeScreen> {
 class _Header extends StatelessWidget {
   const _Header({required this.userName});
 
+  /// Dipakai bila pengguna belum mengisi nama di Profile.
   final String userName;
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: userStore,
+      builder: (context, _) => _buildHeader(context),
+    );
+  }
+
+  Widget _buildHeader(BuildContext context) {
+    final name = userStore.hasName ? userStore.firstName : userName;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: context.dp(24)),
       child: SizedBox(
         height: context.dp(40),
         child: Row(
           children: [
-            Container(
-              width: context.dp(40),
-              height: context.dp(40),
-              alignment: Alignment.center,
-              decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-              child: const ProfileGlyph(width: 19, color: Colors.black, stroke: 1.6),
+            GestureDetector(
+              onTap: () => MainShell.tab.value = 3,
+              child: Container(
+                width: context.dp(40),
+                height: context.dp(40),
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                child: userStore.hasPhoto
+                    ? ClipOval(
+                        child: Image.memory(
+                          userStore.photo!,
+                          width: context.dp(40),
+                          height: context.dp(40),
+                          fit: BoxFit.cover,
+                        ),
+                      )
+                    : const ProfileGlyph(width: 19, color: Colors.black, stroke: 1.6),
+              ),
             ),
             SizedBox(width: context.dp(10)),
             Expanded(
@@ -177,7 +200,7 @@ class _Header extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        userName,
+                        name,
                         style: AppText.inter(context, 15, weight: FontWeight.w700),
                       ),
                       SizedBox(width: context.dp(3)),

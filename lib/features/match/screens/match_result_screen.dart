@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/data/user_store.dart';
 import '../../../core/data/pet_data.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
@@ -23,7 +24,6 @@ class MatchResultScreen extends StatelessWidget {
   final Map<String, String> answers;
 
   // TODO(API): nama dari akun yang login.
-  static const String _userName = 'John Doe';
 
   void _backToHome(BuildContext context) {
     Navigator.of(context).popUntil(
@@ -216,7 +216,7 @@ class _TraitCard extends StatelessWidget {
           padding: EdgeInsets.only(left: d(8)),
           child: Center(
             child: Text(
-              'Great job, ${MatchResultScreen._userName}',
+              'Great job, ${userStore.hasName ? userStore.firstName : 'Pawparent'}',
               style: AppText.inter(context, 20, weight: FontWeight.w600, color: const Color(0xFF6D4C41), height: 1.2),
             ),
           ),
