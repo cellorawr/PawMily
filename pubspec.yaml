@@ -12,6 +12,7 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^1.0.8
+  image_picker: ^1.1.2
 
 dev_dependencies:
   flutter_test:
@@ -29,11 +30,14 @@ flutter:
     - assets/images/quiz/
     - assets/images/stamps/
     - assets/images/articles/
+    - assets/images/certificates/
     - assets/icons/
 
   fonts:
     - family: Inter
       fonts:
+        - asset: assets/fonts/Inter-Light.otf
+          weight: 300
         - asset: assets/fonts/Inter-Regular.otf
           weight: 400
         - asset: assets/fonts/Inter-Medium.otf
