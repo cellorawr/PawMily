@@ -3,20 +3,20 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/data/user_store.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/utils/design_scale.dart';
 import '../../../core/widgets/glyphs.dart';
 import '../../../core/widgets/header_gradient.dart';
+import '../../shell/screens/main_shell.dart';
 import '../data/article_data.dart';
+import 'article_detail_screen.dart';
 
 /// Tab Article: sapaan, chip kategori (geser horizontal), banner (geser
 /// kiri-kanan, snap per kartu), dan daftar "Just For You" yang bisa di-scroll.
 class ArticleScreen extends StatefulWidget {
-  const ArticleScreen({super.key, this.userName = 'Cello'});
-
-  /// TODO: ambil dari data user setelah login.
-  final String userName;
+  const ArticleScreen({super.key});
 
   @override
   State<ArticleScreen> createState() => _ArticleScreenState();
@@ -69,10 +69,11 @@ class _ArticleScreenState extends State<ArticleScreen> {
     return false;
   }
 
-  void _soon() {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('Article reader is coming soon.')));
+  void _open(Article article) => ArticleDetailScreen.open(context, article);
+
+  void _openBanner(ArticleBanner banner) {
+    final article = ArticleData.byId(banner.articleId);
+    if (article != null) _open(article);
   }
 
   @override
@@ -82,7 +83,9 @@ class _ArticleScreenState extends State<ArticleScreen> {
     final articles = ArticleData.all.where((a) => a.inCategory(_chip)).toList();
     const cardPitch = 124.0;
 
-    return AnnotatedRegion<SystemUiOverlayStyle>(
+    return ListenableBuilder(
+      listenable: userStore,
+      builder: (context, _) => AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: SingleChildScrollView(
         child: Stack(
@@ -108,7 +111,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                         left: d(24),
                         top: d(97.5),
                         child: Text(
-                          'Welcome back,\n${widget.userName}',
+                          'Welcome back,\n${userStore.hasName ? userStore.firstName : 'Pawparent'}',
                           style: AppText.inter(
                             context,
                             23.5,
@@ -122,16 +125,28 @@ class _ArticleScreenState extends State<ArticleScreen> {
                       Positioned(
                         right: d(30),
                         top: d(77.5),
-                        child: Container(
-                          width: d(39),
-                          height: d(39),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: const Color(0xFF6D4C41), width: 1),
+                        child: GestureDetector(
+                          onTap: () => MainShell.tab.value = 3,
+                          child: Container(
+                            width: d(39),
+                            height: d(39),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: const Color(0xFF6D4C41), width: 1),
+                            ),
+                            child: userStore.hasPhoto
+                                ? ClipOval(
+                                    child: Image.memory(
+                                      userStore.photo!,
+                                      width: d(37),
+                                      height: d(37),
+                                      fit: BoxFit.cover,
+                                    ),
+                                  )
+                                : const ProfileGlyph(width: 18, color: Color(0xFF6D4C41), stroke: 1.6),
                           ),
-                          child: const ProfileGlyph(width: 18, color: Color(0xFF6D4C41), stroke: 1.6),
                         ),
                       ),
                     ],
@@ -169,7 +184,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                       separatorBuilder: (_, __) => SizedBox(width: d(_bannerGap)),
                       itemBuilder: (context, i) => _BannerCard(
                         banner: ArticleData.banners[i],
-                        onTap: _soon,
+                        onTap: () => _openBanner(ArticleData.banners[i]),
                       ),
                     ),
                   ),
@@ -222,7 +237,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                               top: d(cardPitch * i),
                               left: 0,
                               right: 0,
-                              child: _ArticleCard(article: articles[i], onTap: _soon),
+                              child: _ArticleCard(article: articles[i], onTap: () => _open(articles[i])),
                             ),
                         ],
                       ),
@@ -234,6 +249,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
           ],
         ),
       ),
+    ),
     );
   }
 }

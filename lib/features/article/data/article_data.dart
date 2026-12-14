@@ -16,6 +16,7 @@ class Article {
     required this.author,
     required this.date,
     required this.readMinutes,
+    this.hero,
   });
 
   final String id;
@@ -31,6 +32,9 @@ class Article {
   final String date;
   final int readMinutes;
 
+  /// Foto besar untuk halaman detail (resolusi tinggi). Bila null dipakai [photo].
+  final String? hero;
+
   String get meta => '$date  •  $readMinutes min read';
 
   bool inCategory(String chip) {
@@ -40,11 +44,20 @@ class Article {
 }
 
 class ArticleBanner {
-  const ArticleBanner({required this.title, required this.subtitle, required this.photo, this.darkText = false});
+  const ArticleBanner({
+    required this.title,
+    required this.subtitle,
+    required this.photo,
+    required this.articleId,
+    this.darkText = false,
+  });
 
   final String title;
   final String subtitle;
   final String photo;
+
+  /// Artikel yang dibuka saat banner diketuk.
+  final String articleId;
 
   /// true = teks hitam (untuk foto yang terang) dan tanpa lapisan gelap.
   final bool darkText;
@@ -71,28 +84,30 @@ class ArticleData {
       title: 'Preparing Your\nHome for a new Dog',
       subtitle: 'Because every pet\ndeserves a home',
       photo: '${_img}banner_56.webp',
+      articleId: 'a2',
     ),
     ArticleBanner(
       title: 'Playtime Every Day\nKeeps Dogs Happy',
       subtitle: 'Simple ways to burn\nenergy together',
       photo: '${_img}banner_57.webp',
+      articleId: 'a9',
     ),
     ArticleBanner(
       title: 'Cats and Dogs\nUnder One Roof',
       subtitle: 'Tips for a calm\nfirst meeting',
       photo: '${_img}banner_cat_dog.webp',
+      articleId: 'a4',
       darkText: true,
     ),
   ];
 
-  static const ArticleAuthor _cattielove = ArticleAuthor('Cattielove', '${_img}avatar_58.webp');
-  static const ArticleAuthor _markiesyah = ArticleAuthor('Markiesyah', '${_img}avatar_59.webp');
+  // Avatar penulis = 6 foto wajah dari article.zip (64 sampai 69).
+  static const ArticleAuthor _cattielove = ArticleAuthor('Cattielove', '${_img}avatar_66.webp');
+  static const ArticleAuthor _markiesyah = ArticleAuthor('Markiesyah', '${_img}avatar_69.webp');
   static const ArticleAuthor _blondie = ArticleAuthor('Blondie.vet', '${_img}avatar_64.webp');
   static const ArticleAuthor _hoodie = ArticleAuthor('Hoodie.paws', '${_img}avatar_65.webp');
-  static const ArticleAuthor _mono = ArticleAuthor('Mono.pets', '${_img}avatar_66.webp');
   static const ArticleAuthor _sunny = ArticleAuthor('Sunnypaws', '${_img}avatar_67.webp');
   static const ArticleAuthor _pawdrey = ArticleAuthor('Pawdrey', '${_img}avatar_68.webp');
-  static const ArticleAuthor _whisker = ArticleAuthor('Whiskerjay', '${_img}avatar_69.webp');
 
   static const List<Article> all = [
     Article(
@@ -100,7 +115,7 @@ class ArticleData {
       title: 'Why Pet Vaccines\nNeed a Vet’s Assessment',
       species: 'Cat',
       topics: ['Vaccination'],
-      photo: '${_img}photo_62.webp',
+      photo: '${_img}photo_59.webp',
       author: _cattielove,
       date: 'Sept 21, 2026',
       readMinutes: 4,
@@ -140,8 +155,8 @@ class ArticleData {
       title: 'Puppy Vaccination:\nWhat to Ask Your Vet',
       species: 'Dog',
       topics: ['Vaccination'],
-      photo: '${_img}photo_60.webp',
-      author: _mono,
+      photo: '${_img}photo_58.webp',
+      author: _pawdrey,
       date: 'Sept 30, 2026',
       readMinutes: 5,
     ),
@@ -171,7 +186,7 @@ class ArticleData {
       species: 'Cat',
       topics: ['Training'],
       photo: '${_img}photo_61.webp',
-      author: _whisker,
+      author: _blondie,
       date: 'Nov 19, 2026',
       readMinutes: 5,
     ),
@@ -196,4 +211,11 @@ class ArticleData {
       readMinutes: 6,
     ),
   ];
+
+  static Article? byId(String id) {
+    for (final a in all) {
+      if (a.id == id) return a;
+    }
+    return null;
+  }
 }
