@@ -87,10 +87,16 @@ class FormTextBox extends StatefulWidget {
     this.inputFormatters,
     this.onChanged,
     this.textInputAction,
+    this.obscureText = false,
+    this.suffix,
   });
 
   final TextEditingController controller;
   final String hint;
+  final bool obscureText;
+
+  /// Widget di ujung kanan field (mis. tombol mata untuk password).
+  final Widget? suffix;
   final double x;
   final double width;
   final TextInputType type;
@@ -141,9 +147,22 @@ class _FormTextBoxState extends State<FormTextBox> {
           borderRadius: BorderRadius.circular(d(16)),
           border: Border.all(color: border, width: 1),
         ),
-        child: TextField(
+        child: Row(
+          crossAxisAlignment: multi ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+          children: [
+            Expanded(child: _field(context, multi)),
+            if (widget.suffix != null) widget.suffix!,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _field(BuildContext context, bool multi) {
+    return TextField(
           controller: widget.controller,
           focusNode: _focus,
+          obscureText: widget.obscureText,
           keyboardType: multi ? TextInputType.multiline : widget.type,
           maxLines: widget.maxLines,
           textInputAction: widget.textInputAction,
@@ -155,8 +174,6 @@ class _FormTextBoxState extends State<FormTextBox> {
             hintText: widget.hint,
             hintStyle: AppText.inter(context, 13.5, color: AppColors.muted, height: multi ? 1.35 : null),
           ),
-        ),
-      ),
     );
   }
 }

@@ -11,7 +11,9 @@ class PawMilyTextField extends StatefulWidget {
     super.key,
     required this.label,
     required this.hint,
-    required this.icon,
+    this.icon,
+    this.maxLines = 1,
+    this.fieldHeight = 53,
     required this.controller,
     this.validator,
     this.keyboardType,
@@ -23,7 +25,10 @@ class PawMilyTextField extends StatefulWidget {
 
   final String label;
   final String hint;
-  final IconData icon;
+  /// Null = tanpa ikon (dipakai field multi-baris seperti alamat).
+  final IconData? icon;
+  final int maxLines;
+  final double fieldHeight;
   final TextEditingController controller;
   final String? Function(String?)? validator;
   final TextInputType? keyboardType;
@@ -72,23 +77,29 @@ class _PawMilyTextFieldState extends State<PawMilyTextField> {
             ),
             SizedBox(height: context.dp(10)),
             Container(
-              height: context.dp(53),
+              height: context.dp(widget.fieldHeight),
               decoration: BoxDecoration(
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(context.dp(16)),
                 border: Border.all(color: borderColor, width: 1),
               ),
               child: Row(
+                crossAxisAlignment: widget.maxLines > 1 ? CrossAxisAlignment.start : CrossAxisAlignment.center,
                 children: [
-                  SizedBox(width: context.dp(12)),
-                  Icon(
-                    widget.icon,
-                    size: context.dp(24),
-                    color: AppColors.muted,
-                  ),
-                  SizedBox(width: context.dp(10)),
+                  SizedBox(width: context.dp(widget.icon == null ? 14 : 12)),
+                  if (widget.icon != null) ...[
+                    Icon(
+                      widget.icon,
+                      size: context.dp(24),
+                      color: AppColors.muted,
+                    ),
+                    SizedBox(width: context.dp(10)),
+                  ],
                   Expanded(
-                    child: TextField(
+                    child: Padding(
+                      padding: EdgeInsets.only(top: context.dp(widget.maxLines > 1 ? 14 : 0)),
+                      child: TextField(
+                      maxLines: widget.maxLines,
                       controller: widget.controller,
                       focusNode: _focus,
                       obscureText: widget.obscureText,
@@ -103,6 +114,7 @@ class _PawMilyTextFieldState extends State<PawMilyTextField> {
                         hintText: widget.hint,
                         hintStyle: AppText.hint(context),
                       ),
+                    ),
                     ),
                   ),
                   SizedBox(width: context.dp(12)),
