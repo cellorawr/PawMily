@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/data/user_store.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/utils/design_scale.dart';
@@ -78,6 +79,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     setState(() => _commitmentError = !_committed);
     if (!formOk || !_committed) return;
     // TODO: panggil API register Laravel sebelum pindah ke Home.
+    userStore.signUp(name: _nameCtrl.text, email: _emailCtrl.text, phone: _phoneCtrl.text);
     Navigator.of(context).pushNamedAndRemoveUntil(MainShell.routeName, (_) => false);
   }
 

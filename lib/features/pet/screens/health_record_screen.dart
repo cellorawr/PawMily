@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/data/pet.dart';
+import '../../../core/data/pet_records.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/utils/design_scale.dart';
@@ -9,6 +10,7 @@ import '../../../core/widgets/asset_icon.dart';
 import '../../../core/widgets/header_gradient.dart';
 import '../../../core/widgets/paw_back_button.dart';
 import '../../../core/widgets/pet_mini_card.dart';
+import '../../records/screens/health_document_screen.dart';
 
 /// Health record hewan. Dibuka dari "View health record" di detail hewan.
 /// TODO(API): data di bawah masih contoh yang sama untuk semua hewan.
@@ -43,11 +45,14 @@ class _HealthRecordScreenState extends State<HealthRecordScreen> {
   static const List<String> _tabs = ['Vaccination', 'History', 'Care', 'Documents'];
   static const List<double> _tabWidths = [106, 78, 57, 95.5];
 
-  static const List<_Vaccine> _vaccines = [
-    _Vaccine('DHPPi vaccine • Dose 1', '12 Sep 2026 • Klinik Hewan Surabaya', 'Document verified', 'Dr. Anita'),
-    _Vaccine('DHPPi vaccine • Dose 2', '10 Oct 2026 • Klinik Hewan Surabaya', 'Document verified', 'Dr. Anita'),
+  List<_Vaccine> get _vaccines {
+    final v = PetRecords.vaccineName(widget.pet);
+    return [
+    _Vaccine('$v vaccine • Dose 1', '12 Sep 2026 • Klinik Hewan Surabaya', 'Document verified', 'Dr. Anita'),
+    _Vaccine('$v vaccine • Dose 2', '10 Oct 2026 • Klinik Hewan Surabaya', 'Document verified', 'Dr. Anita'),
     _Vaccine('Next schedule', 'Follows veterinarian assessment', 'Next schedule', 'Dec 2026'),
-  ];
+    ];
+  }
 
   static const Color _line = Color(0xFFECECEC);
   static const Color _olive = Color(0xFF595C47);
@@ -124,6 +129,9 @@ class _HealthRecordScreenState extends State<HealthRecordScreen> {
                     Padding(padding: EdgeInsets.only(left: d(19.5)), child: _vaccinationCard(context)),
                     SizedBox(height: d(16)),
                     Padding(padding: EdgeInsets.only(left: d(21)), child: _note(context)),
+                    SizedBox(height: d(16)),
+                  ] else if (_tab == 3) ...[
+                    Padding(padding: EdgeInsets.only(left: d(19.5)), child: _documentsCard(context)),
                     SizedBox(height: d(16)),
                   ] else if (_tab != 2) ...[
                     Padding(
@@ -231,6 +239,67 @@ class _HealthRecordScreenState extends State<HealthRecordScreen> {
     );
   }
 
+  Widget _documentsCard(BuildContext context) {
+    double d(double v) => context.dp(v);
+    final docs = PetRecords.documentsFor(widget.pet);
+    return Container(
+      width: d(372.5),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(d(22)),
+        border: Border.all(color: _line, width: 1),
+      ),
+      child: Column(
+        children: [
+          for (var i = 0; i < docs.length; i++) ...[
+            if (i > 0)
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: d(18)),
+                child: Container(height: 1, color: _line),
+              ),
+            InkWell(
+              borderRadius: BorderRadius.circular(d(22)),
+              onTap: () => HealthDocumentScreen.open(context, widget.pet, docs[i]),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: d(18), vertical: d(14)),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(docs[i].name, style: AppText.inter(context, 13, weight: FontWeight.w700, height: 1.3)),
+                          SizedBox(height: d(3)),
+                          Text(
+                            '${docs[i].issuedLabel} • ${docs[i].issuer}',
+                            style: AppText.inter(context, 11, color: AppColors.muted, height: 1.3),
+                          ),
+                          SizedBox(height: d(6)),
+                          Container(
+                            padding: EdgeInsets.symmetric(horizontal: d(9), vertical: d(2.5)),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFE8EADD),
+                              borderRadius: BorderRadius.circular(d(8)),
+                            ),
+                            child: Text(
+                              docs[i].status,
+                              style: AppText.inter(context, 9, weight: FontWeight.w600, color: _olive, height: 1.2),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.chevron_right_rounded, color: const Color(0xFF9A9A98), size: d(22)),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   Widget _emptyCard(BuildContext context, String what) {
     double d(double v) => context.dp(v);
     return Container(
@@ -330,7 +399,11 @@ class _HealthRecordScreenState extends State<HealthRecordScreen> {
             top: d(118.5),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => _soon('Full health record document is coming soon.'),
+              onTap: () => HealthDocumentScreen.open(
+                context,
+                widget.pet,
+                PetRecords.documentsFor(widget.pet).first,
+              ),
               child: const AssetIcon('eye', width: 21, height: 15),
             ),
           ),

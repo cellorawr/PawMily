@@ -11,6 +11,12 @@ class FavoritesStore extends ChangeNotifier {
 
   bool isLiked(String id) => _ids.contains(id);
 
+  void clear() {
+    if (_ids.isEmpty) return;
+    _ids.clear();
+    notifyListeners();
+  }
+
   void toggle(String id) {
     if (!_ids.remove(id)) _ids.add(id);
     notifyListeners();

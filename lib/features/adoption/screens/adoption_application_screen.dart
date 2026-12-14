@@ -194,6 +194,7 @@ class _AdoptionApplicationScreenState extends State<AdoptionApplicationScreen> {
     }
     // TODO(API): kirim seluruh data aplikasi ke backend, lalu tampilkan hasilnya.
     final application = AdoptionApplication.create(
+      petId: widget.pet.id,
       applicantName: _t('name'),
       contactMethod: _contactValues[_sel['contact']!],
       groups: _reviewGroups(),

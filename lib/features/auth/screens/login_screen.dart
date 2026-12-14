@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/data/user_store.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/utils/design_scale.dart';
@@ -58,6 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
     FocusScope.of(context).unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
     // TODO: panggil API login Laravel dan simpan token sebelum pindah ke Home.
+    userStore.signIn(_emailCtrl.text);
     Navigator.of(context).pushNamedAndRemoveUntil(MainShell.routeName, (_) => false);
   }
 
