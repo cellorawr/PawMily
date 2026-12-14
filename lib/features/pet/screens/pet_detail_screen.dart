@@ -10,6 +10,7 @@ import '../../../core/widgets/asset_icon.dart';
 import '../../../core/widgets/paw_back_button.dart';
 import '../../../core/widgets/pin_glyph.dart';
 import '../../adoption/screens/adoption_application_screen.dart';
+import '../../records/screens/adoption_cost_screen.dart';
 import 'health_record_screen.dart';
 
 /// Detail hewan. Bisa dibuka dari Home, Explore, hasil Find My Match,
@@ -71,7 +72,7 @@ class PetDetailScreen extends StatelessWidget {
                           pet: pet,
                           onWhatsApp: () => _soon(context, 'WhatsApp will open here once the shelter number is connected.'),
                           onCall: () => _soon(context, 'Calling will be available once the shelter number is connected.'),
-                          onBreakdown: () => _soon(context, 'Cost breakdown is coming soon.'),
+                          onBreakdown: () => AdoptionCostScreen.open(context, pet),
                           onHealth: () => HealthRecordScreen.open(context, pet),
                         ),
                       ],
