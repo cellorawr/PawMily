@@ -1,0 +1,139 @@
+@base = http://127.0.0.1:8000/api
+
+### Login adopter
+# @name login
+POST {{base}}/login
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "adopter@pawmily.test",
+  "password": "password"
+}
+
+### Daftar hewan
+@token = {{login.response.body.$.token}}
+GET {{base}}/pets
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 1. Adopter mengajukan adopsi (hewan id 1)
+# @name apply
+POST {{base}}/applications
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "pet_id": 1,
+  "contact_method": "whatsapp",
+  "answers": {
+    "personal": {"full_name": "Demo Adopter", "age": 25, "phone": "08123456789", "email": "adopter@pawmily.test", "address": "Jl. Contoh 1", "city": "Surabaya"},
+    "living": {"home_type": "House", "tenure": "Owned", "household_agrees": "Yes", "other_pets": "None"},
+    "experience": {"experience": "Some", "time_alone": "4 hours", "travel_plan": "Pet sitter", "care_costs": "Yes", "reason": "I love cats"}
+  },
+  "commitments": {
+    "food_costs": true, "routine_checkups": true, "emergency_costs": true,
+    "long_term": true, "no_abandon_no_sale": true
+  }
+}
+
+### 2. Login sebagai admin
+# @name adminLogin
+POST {{base}}/login
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "admin@pawmily.test",
+  "password": "password"
+}
+
+### 3. Admin: ubah status jadi Under review
+@adminToken = {{adminLogin.response.body.$.token}}
+@appId = 2
+POST {{base}}/admin/applications/{{appId}}/status
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{ "status": "under_review" }
+
+### 4. Admin: Approve
+POST {{base}}/admin/applications/{{appId}}/status
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{ "status": "approved" }
+
+### 5. Adopter: lihat kode pembayaran
+GET {{base}}/applications/{{appId}}/payment
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 6. Adopter: upload bukti transfer
+POST {{base}}/applications/{{appId}}/payment/proofs
+Accept: application/json
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=----pm
+
+------pm
+Content-Disposition: form-data; name="proof"; filename="bukti.png"
+Content-Type: image/png
+
+< ./bukti.png.png
+------pm--
+
+### 7. Admin: lihat pembayaran yang menunggu konfirmasi
+GET {{base}}/admin/payments
+Accept: application/json
+Authorization: Bearer {{adminToken}}
+
+### 8. Admin: validasi pembayaran (Paid)
+@paymentId = 2
+POST {{base}}/admin/payments/{{paymentId}}/verify
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "decision": "paid",
+  "amount_matched": true,
+  "account_matched": true,
+  "date_valid": true,
+  "funds_received": true
+}
+
+### 9. Admin: atur klinik pengambilan
+POST {{base}}/admin/applications/{{appId}}/pickup
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{ "clinic_id": 1, "notes": "Bring your ID." }
+
+### 10. Adopter: lihat info pickup
+GET {{base}}/applications/{{appId}}/pickup
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 11. Admin: konfirmasi hewan sudah diserahkan (handover)
+POST {{base}}/admin/applications/{{appId}}/handover
+Accept: application/json
+Authorization: Bearer {{adminToken}}
+
+### 12. Adopter: lihat sertifikat
+GET {{base}}/applications/{{appId}}/certificate
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 13. Adopter: lihat notifikasi
+GET {{base}}/notifications
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 14. Adopter: jumlah notifikasi belum dibaca (untuk titik merah di lonceng)
+GET {{base}}/notifications/unread-count
+Accept: application/json
+Authorization: Bearer {{token}}
