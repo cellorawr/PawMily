@@ -1,0 +1,100 @@
+{
+ "orien": {
+  "photo": "small_32.webp",
+  "featured": "big_12.webp",
+  "hero": "#D2C7B6"
+ },
+ "maxim": {
+  "photo": "small_29.webp",
+  "featured": "big_13.webp",
+  "hero": "#FFC48B"
+ },
+ "dominic": {
+  "photo": "small_30.webp",
+  "featured": "big_14.webp",
+  "hero": "#DBC6AD"
+ },
+ "luke": {
+  "photo": "small_31.webp",
+  "featured": "big_15.webp",
+  "hero": "#968B7F"
+ },
+ "lucie": {
+  "photo": "small_29.webp",
+  "hero": "#ECDED1"
+ },
+ "mowie": {
+  "photo": "small_33.webp",
+  "hero": "#3C3533"
+ },
+ "bobon": {
+  "photo": "small_30.webp",
+  "hero": "#EDE0D9"
+ },
+ "snowie": {
+  "photo": "small_31.webp",
+  "hero": "#B2A7A4"
+ },
+ "catthie": {
+  "photo": "small_32.webp",
+  "hero": "#E0DAD5"
+ },
+ "monie": {
+  "photo": "small_29.webp",
+  "hero": "#ECDED1"
+ },
+ "mochi": {
+  "photo": "small_33.webp",
+  "hero": "#3C3533"
+ },
+ "cooper": {
+  "photo": "small_30.webp",
+  "hero": "#EDE0D9"
+ },
+ "luna": {
+  "photo": "small_31.webp",
+  "hero": "#B2A7A4"
+ },
+ "ollie": {
+  "photo": "small_29.webp",
+  "hero": "#ECDED1"
+ },
+ "cleo": {
+  "photo": "small_32.webp",
+  "hero": "#E0DAD5"
+ },
+ "bruno": {
+  "photo": "small_30.webp",
+  "hero": "#EDE0D9"
+ },
+ "collie": {
+  "photo": "card_51.webp",
+  "card": "card_51.webp",
+  "hero": "#4B3734"
+ },
+ "kyla": {
+  "photo": "card_53.webp",
+  "card": "card_53.webp",
+  "hero": "#D2BEAE"
+ },
+ "jasper": {
+  "photo": "card_52.webp",
+  "card": "card_52.webp",
+  "hero": "#B19A8B"
+ },
+ "choco": {
+  "photo": "card_48.webp",
+  "card": "card_48.webp",
+  "hero": "#D2BEAE"
+ },
+ "ginger": {
+  "photo": "card_49.webp",
+  "card": "card_49.webp",
+  "hero": "#D0B0A2"
+ },
+ "misty": {
+  "photo": "card_50.webp",
+  "card": "card_50.webp",
+  "hero": "#E8DCD2"
+ }
+}
